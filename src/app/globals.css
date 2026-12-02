@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@import "./styles/pendulum.css";
+@import "./styles/crew.css";
+@import "./styles/runway.css";
+
+/* ------------------------------------------------------------------ */
+/* Paradise Abuja tokens — red #BA0000 and graphite #606060 are sampled */
+/* from the official logo; ink and paper carry the rest of the system.  */
+/* ------------------------------------------------------------------ */
+:root {
+  --ink: #121110;
+  --ink-soft: #3a3835;
+  --graphite: #606060;
+  --stone: #8e8a83;
+  --paper: #f4f1ea;
+  --paper-soft: #ebe6dc;
+  --linen: #e6dfd2;
+  --red: #ba0000;
+  --red-deep: #8c0000;
+  --red-soft: #ff6a5c;
+  --ease-film: cubic-bezier(0.65, 0, 0.15, 1);
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --nav-h: 64px;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-graphite: var(--graphite);
+  --color-stone: var(--stone);
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
+  --color-linen: var(--linen);
+  --color-paradise: var(--red);
+  --color-paradise-deep: var(--red-deep);
+  --color-paradise-soft: var(--red-soft);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: var(--ink);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--paper);
+    min-height: 100%;
+  }
+  ::selection {
+    background: var(--red);
+    color: var(--paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared atmosphere                                                    */
+/* ------------------------------------------------------------------ */
+
+/* drafting paper: fine cells + heavier major lines (chapter 03 + footer) */
+.graph-paper {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(18, 17, 16, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 17, 16, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(18, 17, 16, 0.085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 17, 16, 0.085) 1px, transparent 1px);
+  background-size:
+    28px 28px,
+    28px 28px,
+    140px 140px,
+    140px 140px;
+}
+
+/* drawing-annotation label */
+.fig-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.text-stroke-ink {
+  -webkit-text-stroke: 1px rgba(18, 17, 16, 0.2);
+  color: transparent;
+}
+
+/* film grain, used sparingly on the colour fields */
+.grain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* scroll cue */
+@keyframes cue {
+  0% {
+    transform: translateY(-120%);
+  }
+  60% {
+    transform: translateY(320%);
+  }
+  100% {
+    transform: translateY(320%);
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+.animate-blink {
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+/* the welcome card lifts away to reveal the tour beneath it */
+.curtain-shadow {
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.55);
+}
+
+/* ------------------------------------------------------------------ */
+/* Loader                                                               */
+/* ------------------------------------------------------------------ */
+.ld {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  color: var(--paper);
+  /* fail-safe: never trap the page if JS stalls */
+  animation: ld-failsafe 0.6s 7s forwards;
+}
+.ld-mark polygon {
+  fill: transparent;
+  stroke: var(--paper);
+  stroke-width: 1.15;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+@keyframes ld-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blink {
+    animation: none;
+  }
+  .ld {
+    display: none;
+  }
+}
